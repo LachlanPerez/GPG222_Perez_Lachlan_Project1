@@ -803,7 +803,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &899954112
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1371,7 +1371,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1029, y: 318}
+  m_AnchoredPosition: {x: 963, y: 318}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1111271849
@@ -1563,7 +1563,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1026, y: 115}
+  m_AnchoredPosition: {x: 960, y: 115}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1116708108
@@ -1590,10 +1590,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39924b8aebe05c048869e62330bdd3f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lobbyName: SwordsAwesomeLobby
-  maxPlayers: 4
+  lobbyName: {fileID: 0}
+  maxPlayers: {fileID: 0}
   initialization: {fileID: 1116708108}
-  relayNetworkManager: {fileID: 843858314}
 --- !u!114 &1116708110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1934,7 +1933,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1026, y: 182}
+  m_AnchoredPosition: {x: 960, y: 182}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1288271306
@@ -1961,10 +1960,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39924b8aebe05c048869e62330bdd3f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lobbyName: SwordsAwesomeLobby
-  maxPlayers: 4
+  lobbyName: {fileID: 0}
+  maxPlayers: {fileID: 0}
   initialization: {fileID: 1288271306}
-  relayNetworkManager: {fileID: 843858314}
 --- !u!114 &1288271308
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2418,7 +2416,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1636273673
 RectTransform:
   m_ObjectHideFlags: 0

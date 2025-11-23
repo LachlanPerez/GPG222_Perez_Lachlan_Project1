@@ -10,22 +10,12 @@ using UnityEngine;
 
 public class LobbyManager : MonoBehaviour
 {
-  /*
-    public string lobbyName = "SwordsAwesomeLobby";
-    public int maxPlayers = 4;
-    CreateLobbyOptions options = new CreateLobbyOptions();
+    [SerializeField] private TMP_InputField lobbyName;
+    [SerializeField] private TMP_InputField maxPlayers;
     public InitializeScript initialization;
-    [SerializeField] private GameObject lobbyCreationParent;
-    [SerializeField] private TMP_InputField createLobbyNameField;
-    [SerializeField] private TMP_Dropdown createLobbyGameModeDropdown;
-    [SerializeField] private TMP_InputField createLobbyMaxPlayersField;
-    [SerializeField] private TMP_InputField createLobbyPasswordField;
-
-    public RelayNetworkManager relayNetworkManager;
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    async void Start()
+    public async void Start()
     {
         await initialization.Init();
         await SignUpAnonymouslyAsync();
@@ -34,23 +24,30 @@ public class LobbyManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    public async Task CreateLobby()
+    async Task CreateLobby()
     {
+        string lobbyName = "SwordsAwesomeLobby";
+        int maxPlayers = 4;
+        CreateLobbyOptions options = new CreateLobbyOptions();
         options.Data = new Dictionary<string, DataObject>()
         {
             {
-                "RelayCode", new DataObject(
+                "ServerRelay", new DataObject(
                     visibility: DataObject.VisibilityOptions.Public, // Visible publicly.
-                    value: "RelayCode")
+                    value: "ServerRelay",
+                    index: DataObject.IndexOptions.S1)
             },
         };
 
         Lobby lobby = await LobbyService.Instance.CreateLobbyAsync(lobbyName, maxPlayers, options);
     }
-
-
-    public async Task<Lobby> CreateLobbyWithHeartbeatAsync()
+    
+    async Task<Lobby> CreateLobbyWithHeartbeatAsync()
     {
+        string lobbyName = "SwordsAwesomeLobby";
+        int maxPlayers = 4;
+        CreateLobbyOptions options = new CreateLobbyOptions();
+        // Lobby parameters code goes here...
         // See 'Creating a Lobby' for example parameters
         var lobby = await LobbyService.Instance.CreateLobbyAsync(lobbyName, maxPlayers, options);
 
@@ -68,9 +65,10 @@ public class LobbyManager : MonoBehaviour
             LobbyService.Instance.SendHeartbeatPingAsync(lobbyId);
             yield return delay;
         }
+        // ReSharper disable once IteratorNeverReturns
     }
-
-    public async Task SignUpAnonymouslyAsync()
+    
+    async Task SignUpAnonymouslyAsync()
     {
         try
         {
@@ -79,6 +77,7 @@ public class LobbyManager : MonoBehaviour
 
             // Shows how to get the playerID
             Debug.Log($"PlayerID: {AuthenticationService.Instance.PlayerId}");
+
         }
         catch (AuthenticationException ex)
         {
@@ -92,43 +91,51 @@ public class LobbyManager : MonoBehaviour
             // Notify the player with the proper error message
             Debug.LogException(ex);
         }
+        try
+        {
+            // Quick-join a random lobby with a maximum capacity of 10 or more players.
+            QuickJoinLobbyOptions options = new QuickJoinLobbyOptions();
+
+            options.Filter = new List<QueryFilter>()
+            {
+                new QueryFilter(
+                    field: QueryFilter.FieldOptions.MaxPlayers,
+                    op: QueryFilter.OpOptions.GE,
+                    value: "10")
+            };
+
+            var lobby = await LobbyService.Instance.QuickJoinLobbyAsync(options);
+
+            // ...
+        }
+        catch (LobbyServiceException e)
+        {
+            Debug.Log(e);
+        }
     }
 
-    public async Task JoinLobby(string lobbyId)
+    public async Task QuickJoinLobbyAsync()
     {
-        if (needPassword)
+        try
         {
-            try
-            {
-                await LobbyService.Instance.JoinLobbyByIdAsync(lobbyID, new JoinLobbyByIdOptions
-                    { Password = await InputPassword(), Player = playerData });
+            // Quick-join a random lobby with a maximum capacity of 10 or more players.
+            QuickJoinLobbyOptions options = new QuickJoinLobbyOptions();
 
-                joinedLobbyId = lobbyID;
-                lobbyListParent.SetActive(false);
-                joinedLobbyParent.SetActive(true);
-                UpdateLobbyInfo();
-            }
-            catch (LobbyServiceException e)
+            options.Filter = new List<QueryFilter>()
             {
-                Debug.Log(e);
-            }
+                new QueryFilter(
+                    field: QueryFilter.FieldOptions.MaxPlayers,
+                    op: QueryFilter.OpOptions.GE,
+                    value: "10")
+            };
+
+            var lobby = await LobbyService.Instance.QuickJoinLobbyAsync(options);
+
+            // ...
         }
-        else
+        catch (LobbyServiceException e)
         {
-            try
-            {
-                await LobbyService.Instance.JoinLobbyByIdAsync(lobbyID, new JoinLobbyByIdOptions { Player = playerData });
-                lobbyListParent.SetActive(false);
-                joinedLobbyParent.SetActive(true);
-
-                joinedLobbyId = lobbyID;
-                UpdateLobbyInfo();
-            }
-            catch (LobbyServiceException e)
-            {
-                Debug.Log(e);
-            }
+            Debug.Log(e);
         }
     }
-*/
 }
