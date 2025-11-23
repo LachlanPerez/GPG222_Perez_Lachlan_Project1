@@ -91,6 +91,10 @@ public class LobbyManager : MonoBehaviour
             // Notify the player with the proper error message
             Debug.LogException(ex);
         }
+    }
+
+    public async Task QuickJoinLobbyAsync()
+    {
         try
         {
             // Quick-join a random lobby with a maximum capacity of 10 or more players.
@@ -114,24 +118,33 @@ public class LobbyManager : MonoBehaviour
         }
     }
 
-    public async Task QuickJoinLobbyAsync()
+    public async Task queryLobbies()
     {
         try
         {
-            // Quick-join a random lobby with a maximum capacity of 10 or more players.
-            QuickJoinLobbyOptions options = new QuickJoinLobbyOptions();
+            QueryLobbiesOptions options = new QueryLobbiesOptions();
+            options.Count = 25;
 
-            options.Filter = new List<QueryFilter>()
+            // Filter for open lobbies only
+            options.Filters = new List<QueryFilter>()
             {
                 new QueryFilter(
-                    field: QueryFilter.FieldOptions.MaxPlayers,
-                    op: QueryFilter.OpOptions.GE,
-                    value: "10")
+                    field: QueryFilter.FieldOptions.AvailableSlots,
+                    op: QueryFilter.OpOptions.GT,
+                    value: "0")
             };
 
-            var lobby = await LobbyService.Instance.QuickJoinLobbyAsync(options);
+            // Order by newest lobbies first
+            options.Order = new List<QueryOrder>()
+            {
+                new QueryOrder(
+                    asc: false,
+                    field: QueryOrder.FieldOptions.Created)
+            };
 
-            // ...
+            QueryResponse lobbies = await LobbyService.Instance.QueryLobbiesAsync(options);
+
+            //...
         }
         catch (LobbyServiceException e)
         {
